@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CIEPS | Ingreso</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-container">
+
+    <div class="login-box">
+        <img src="img/logoponal.png" alt="Policía Nacional" class="logo">
+        <h1>CIEPS</h1>
+        <p class="subtitulo">Centro Información Estratégico Policial Seccional</p>
+
+        <input type="text" id="usuario" placeholder="Usuario">
+        <input type="password" id="clave" placeholder="Contraseña">
+
+        <button onclick="login()">Ingresar</button>
+        <p id="mensaje"></p>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard-container" style="display:none;">
+
+
+
+
+
+
+    <!-- SIDEBAR -->
+<aside class="sidebar">
+    <h2>Delitos</h2>
+
+    <img id="btn-automotores"
+         src="img/Automotores.png"
+         class="btn-img"
+         onclick="seleccionarDelito('Hurto a Automotores','automotoresac')"
+         alt="Automotores">
+
+    <img id="btn-motos"
+         src="img/Motos.png"
+         class="btn-img"
+         onclick="seleccionarDelito('Hurto a Motocicletas','motosac')"
+         alt="Motos">
+
+    <img id="btn-personas"
+         src="img/Personas.png"
+         class="btn-img"
+         onclick="seleccionarDelito('Hurto a Personas','personasac')"
+         alt="Personas">
+
+    <img id="btn-insumos"
+         src="img/insumos.png"
+         class="btn-img"
+         onclick="clickCategoria('insumos')"
+         alt="Insumos">
+
+    <img id="btn-inicio"
+         src="img/inicio.png"
+         class="btn-img"
+         style="display:none"
+         onclick="resetearVista()"
+         alt="Inicio">
+</aside>
+    <!-- CONTENIDO -->
+    <main class="contenido">
+
+        <!-- PANEL INSUMOS -->
+<div id="panelinsumos">
+    <div class="barra-insumos">
+        <button onclick="verPDF('pdf/DELITOS_IMPACTO_OPERATIVIDAD_SEMAFORO.pdf')">📄 Semaforo Delictivo y Operacional</button>
+        <button onclick="verPDF('pdf/Tablero_Control_Homicidio.pdf')">📊 Tablero de Control Homicidio</button>
+        <button onclick="verPDF('pdf/Presentacion_Comando.pdf')">🎤 Presentacion Comando</button>
+        <button onclick="verPDF('pdf/BOLETIN_OFENSIVA_24_7.pdf')">🚨 Boletin Ofensiva 24-7</button>
+    </div>
+
+    <iframe id="visorPDF"></iframe>
+</div>
+
+
+ <!-- header-dashboard -->
+<div class="header-dashboard">
+    <img src="img/logoponal.png" alt="Policía Nacional" class="logo-dashboard">
+
+    <div class="info-dashboard">
+        <h1 class="titulo-dashboard">DASHBOARD</h1>
+        <p class="subtitulo-dashboard">Metropolitana de Bogotá</p>
+        <p class="fuente-datos" id="fuenteDatos"></p>
+    </div>
+
+    <!-- saludo usuario -->
+    <div id="saludo-usuario" class="saludo"></div>
+</div>
+
+<script src="js/login.js"></script>
+<script src="js/saludo.js"></script>
+</body>
+
+<!--nombre del delito -->
+<h3 id="titulo-delito"></h3>
+        <!-- BOTONES SUPERIORES -->
+<div class="filtros">
+    <button onclick="verMes(); activarBoton(this)">Mes</button>
+    <button onclick="verSemana(); activarBoton(this)">Semana</button>
+</div>
+
+        <!-- IMAGEN DEL DASHBOARD -->
+        <div class="panel-dashboard">
+            <img id="imgDashboard" src="img/automotoresac.png">
+        </div>
+    </main>
+</div>
+
+<!-- SCRIPTS (ORDEN IMPORTANTE) -->
+<script src="imagenes.js"></script>
+<script src="botones.js"></script>
+<script src="script.js"></script>
+
+<!-- IMAGEN INSUMOS -->
+<div id="panelinsumos" style="display:none;">
+
+    <!-- botones pdf -->
+    <div class="lista-pdf">
+        ...
+    </div>
+
+    <iframe id="visorPDF"></iframe>
+</body>
+</html>

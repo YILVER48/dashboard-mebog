@@ -1,0 +1,398 @@
+* /* ======================
+   RESET Y ESTILOS BASE
+====================== */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background:
+        linear-gradient(rgba(5,20,40,0.85), rgba(5,20,40,0.85)),
+        url("img/fondoponal.jpg") no-repeat center center/cover;
+}
+
+/* ======================
+   LOGIN
+====================== */
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.login-box {
+    background: rgba(10, 30, 60, 0.92);
+    padding: 40px 35px;
+    width: 360px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    color: white;
+}
+
+.logo {
+    width: 180px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    margin: 10px 0 5px;
+    font-size: 50px;
+    letter-spacing: 2px;
+}
+
+h2 {
+    margin: 5px 0;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: white;
+    font-weight: normal;
+    font-style: italic;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+.subtitulo {
+    font-size: 13px;
+    opacity: 0.85;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #0d6efd;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0b5ed7;
+}
+
+#mensaje {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* ======================
+   DASHBOARD GENERAL
+====================== */
+.dashboard-container {
+    display: none;          /* oculto al inicio */
+    height: 100vh;
+    background: #0b2a3f;
+    display: flex;
+}
+
+/* ======================
+   SIDEBAR
+====================== */
+.sidebar {
+    width: 100px;
+    background: #081f33;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    gap: 20px;
+}
+
+.btn-img {
+    width: 50px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-img:hover {
+    transform: scale(1.05);
+}
+
+/* Botón volver / inicio */
+#btn-inicio {
+    margin-top: 1px;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#btn-inicio:hover {
+    background: #0b5ed7;
+}
+
+/* ======================
+   CONTENIDO PRINCIPAL
+====================== */
+.contenido {
+    flex: 1;
+    padding: 20px;
+}
+
+/* HEADER DASHBOARD */
+.header-dashboard {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+}
+.info-dashboard {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-dashboard {
+    width: 80px;
+    height: auto;
+}
+
+.titulo-dashboard {
+    margin: 0;
+    font-size: 30px;
+    color: #fff8f8;
+}
+
+.subtitulo-dashboard {
+    margin: 0;
+    font-size: 20px;
+    color: #a59f9f;
+
+}
+.fuente-datos {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #cfd8dc;
+    text-align: right;
+    font-style: italic;
+    left: 15px;
+}
+/* ======================
+   BARRA SUPERIOR (FILTROS)
+====================== */
+.barra-superior {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* centra todo */
+    position: relative;
+    margin: 30px 0;
+}
+
+/* ======================
+   SALUDO USUARIO
+====================== */
+.saludo {
+    margin-left: auto;   /* 🔥 esto lo empuja a la derecha */
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    font-style: italic;
+    white-space: nowrap;
+    text-transform: capitalize;
+}
+.icono-saludo {
+    font-size: 1.2rem; /* Lo hace un poquito más grande que el texto */
+    margin-right: 8px; /* Lo separa un poco del nombre */
+    vertical-align: middle; /* Lo alinea perfectamente con las letras */
+}
+
+/* ======================
+   FILTROS (MES / SEMANA)
+====================== */
+#titulo-delito {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    font-style: italic;
+    text-align: center;
+}
+.filtros {
+    position: absolute;
+    right: 40px;   /* controla qué tan a la derecha quedan */
+    display: flex;
+    gap: 8px;
+}
+.filtros button {
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 8px;
+    border: none;
+    background: #0d6efd;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.filtros button:hover {
+    background: #084298;
+}
+
+/* ======================
+   PANEL DASHBOARD
+====================== */
+.panel-dashboard {
+    background: #011c3e;
+    border-radius: 10px;
+    padding: 10px;
+    height: calc(100% - 160px);
+    margin-top: 20px;
+}
+
+.panel-dashboard img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* ======================
+   TITULO DEL DELITO
+====================== */
+#titulo-delito {
+    text-align: center;        /* Centrado horizontal */
+    color: #ffffff;           /* Blanco */
+    font-size: 30px;           /* Tamaño del texto */
+    font-weight: bold;         /* Negrilla */
+    font-style: italic;        /* Cursiva */
+    margin: 15px 0 20px;       /* Espaciado arriba y abajo */
+    letter-spacing: 1px;       /* Espacio entre letras */
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6); /* Sombra elegante */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* PANEL PRINCIPAL */
+#panelinsumos {
+    display: none; /* Cambiar a 'none' si lo controlas con JS, pero debe ser flex al mostrarse */
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    background: #0b2a3d;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* BARRA DE BOTONES - LA CLAVE */
+.barra-insumos {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important; /* Prohibido saltar de línea */
+    gap: 8px;
+    padding: 10px;
+    background: #0b2a3d;
+    border-bottom: 2px solid #1c4b6b;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ESTILO DE LOS BOTONES */
+.barra-insumos button {
+    flex: 1; /* Todos crecen y encogen por igual */
+    min-width: 0; /* Permite que el botón se encoja menos de su contenido */
+    height: 45px; /* Altura fija para que se vea ordenado */
+    
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px; /* Letra un poco más pequeña para que quepa el texto largo */
+    cursor: pointer;
+    
+    /* TRUCO PARA TEXTO LARGO */
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis; /* Pone "..." si el texto no cabe */
+    padding: 0 10px;
+    transition: 0.3s;
+}
+
+.barra-insumos button:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* EL VISOR PDF */
+#visorPDF {
+    flex: 1; /* Ocupa todo el espacio sobrante */
+    width: 100%;
+    border: none;
+    background: #333;
+}
+
+/* ======================
+   ANIMACION
+====================== */
+@keyframes fadeZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.animar-dashboard {
+    animation: fadeZoom 0.4s ease;
+}
+/* ======================
+   ANIMACION
+====================== */
+.filtros button.activo {
+    background: #0a58ca;
+    box-shadow: 0 0 10px rgba(13,110,253,0.6);
+    transform: scale(1.03);
+}
+
+#rainCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+}
+
+
